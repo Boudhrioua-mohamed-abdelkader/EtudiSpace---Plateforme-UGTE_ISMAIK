@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EtudiSpace - Plateforme UGTE_ISMAIK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .auth-container h2 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .auth-container .logo {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .app-container {
+            display: none;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-left h1 {
+            color: #667eea;
+            font-size: 2em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .user-email {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .priority-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .priority-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .priority-option input[type="radio"] {
+            display: none;
+        }
+
+        .priority-option label {
+            display: block;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .priority-option input[type="radio"]:checked + label {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .entry-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .entry-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .entry-card p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .entry-card .priority {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .priority.haute {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .priority.moyenne {
+            background: #ffd93d;
+            color: #333;
+        }
+
+        .priority.basse {
+            background: #51cf66;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-section h4 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .success-message {
+            background: #51cf66;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-left h1 {
+                font-size: 1.5em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                min-width: 100%;
+            }
+
+            .priority-group {
+                flex-direction: column;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- AUTH SECTION -->
+        <div id="authSection" class="auth-container">
+            <div class="logo">📚</div>
+            <h2>EtudiSpace - Plateforme UGTE_ISMAIK</h2>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Connexion</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Inscription</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="votre.email@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="submit-btn">Se connecter</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="registerName" required placeholder="Ahmed Ben Ali">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required placeholder="votre.email@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label>Université</label>
+                    <input type="text" id="registerUniversity" required placeholder="Université de Tunis">
+                </div>
+                <div class="form-group">
+                    <label>Numéro de téléphone</label>
+                    <input type="text" id="registerPhone" required placeholder="+216 XX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="registerPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Confirmer le mot de passe</label>
+                    <input type="password" id="registerConfirmPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="submit-btn">S'inscrire</button>
+            </form>
+        </div>
+
+        <!-- APP SECTION -->
+        <div id="appSection" class="app-container">
+            <header>
+                <div class="header-left">
+                    <h1>📚 EtudiSpace - Plateforme UGTE_ISMAIK</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="user-name" id="userName"></div>
+                        <div class="user-email" id="userEmail"></div>
+                    </div>
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <button class="logout-btn" onclick="logout()">Déconnexion</button>
+                </div>
+            </header>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('problemes')">🚨 Mes Problèmes</button>
+                <button class="tab-btn" onclick="openTab('besoins')">🎓 Besoins Universitaires</button>
+                <button class="tab-btn" onclick="openTab('logement')">🏠 Exigences Logement</button>
+                <button class="tab-btn" onclick="openTab('consulter')">📋 Consulter Tout</button>
+                <button class="tab-btn" onclick="openTab('dashboard')">📊 Tableau de Bord</button>
+            </div>
+
+            <!-- TAB: Problèmes -->
+            <div id="problemes" class="tab-content active">
+                <div id="successMessage" class="success-message"></div>
+                <h2 style="color: #667eea; margin-bottom: 25px;">Signaler un Problème</h2>
+                <form id="problemesForm">
+                    <div class="form-group">
+                        <label>Titre du problème *</label>
+                        <input type="text" name="titre" required placeholder="Ex: Problème avec l'inscription aux examens">
+                    </div>
+                    <div class="form-group">
+                        <label>Catégorie *</label>
+                        <select name="categorie" required>
+                            <option value="">Sélectionnez une catégorie</option>
+                            <option value="administratif">Administratif</option>
+                            <option value="academique">Académique</option>
+                            <option value="technique">Technique</option>
+                            <option value="financier">Financier</option>
+                            <option value="social">Social</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description détaillée *</label>
+                        <textarea name="description" required placeholder="Décrivez votre problème en détail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Priorité *</label>
+                        <div class="priority-group">
+                            <div class="priority-option">
+                                <input type="radio" id="prob-haute" name="priorite" value="haute" required>
+                                <label for="prob-haute">🔴 Haute</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="prob-moyenne" name="priorite" value="moyenne">
+                                <label for="prob-moyenne">🟡 Moyenne</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="prob-basse" name="priorite" value="basse">
+                                <label for="prob-basse">🟢 Basse</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de survenue</label>
+                        <input type="date" name="date">
+                    </div>
+                    <button type="submit" class="submit-btn">Enregistrer le problème</button>
+                </form>
+            </div>
+
+            <!-- TAB: Besoins Universitaires -->
+            <div id="besoins" class="tab-content">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Mes Besoins Universitaires</h2>
+                <form id="besoinsForm">
+                    <div class="form-group">
+                        <label>Type de besoin *</label>
+                        <select name="type" required>
+                            <option value="">Sélectionnez un type</option>
+                            <option value="materiel">Matériel pédagogique</option>
+                            <option value="cours">Cours de soutien</option>
+                            <option value="stage">Stage/Alternance</option>
+                            <option value="bourse">Bourse/Financement</option>
+                            <option value="orientation">Orientation</option>
+                            <option value="equipement">Équipement informatique</option>
+                            <option value="bibliotheque">Accès bibliothèque</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Titre du besoin *</label>
+                        <input type="text" name="titre" required placeholder="Ex: Besoin de livres pour le cours de statistiques">
+                    </div>
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea name="description" required placeholder="Décrivez votre besoin en détail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Date limite (si applicable)</label>
+                        <input type="date" name="deadline">
+                    </div>
+                    <div class="form-group">
+                        <label>Budget estimé (en DT)</label>
+                        <input type="number" name="budget" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Priorité *</label>
+                        <div class="priority-group">
+                            <div class="priority-option">
+                                <input type="radio" id="bes-haute" name="priorite" value="haute" required>
+                                <label for="bes-haute">🔴 Haute</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="bes-moyenne" name="priorite" value="moyenne">
+                                <label for="bes-moyenne">🟡 Moyenne</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="bes-basse" name="priorite" value="basse">
+                                <label for="bes-basse">🟢 Basse</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Enregistrer le besoin</button>
+                </form>
+            </div>
+
+            <!-- TAB: Logement -->
+            <div id="logement" class="tab-content">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Exigences de Logement</h2>
+                <form id="logementForm">
+                    <div class="form-group">
+                        <label>Type de logement recherché *</label>
+                        <select name="type" required>
+                            <option value="">Sélectionnez un type</option>
+                            <option value="studio">Studio</option>
+                            <option value="t1">T1 (une pièce)</option>
+                            <option value="t2">T2 (deux pièces)</option>
+                            <option value="t3">T3 (trois pièces)</option>
+                            <option value="colocation">Colocation</option>
+                            <option value="residence">Résidence universitaire</option>
+                            <option value="chambre">Chambre chez l'habitant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville/Quartier souhaité *</label>
+                        <input type="text" name="ville" required placeholder="Ex: Tunis, Manouba, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Budget mensuel maximum (en DT) *</label>
+                        <input type="number" name="budget" required placeholder="300">
+                    </div>
+                    <div class="form-group">
+                        <label>Date d'emménagement souhaitée</label>
+                        <input type="date" name="dateEmmenagement">
+                    </div>
+                    <div class="form-group">
+                        <label>Durée du bail souhaitée</label>
+                        <select name="duree">
+                            <option value="3mois">3 mois</option>
+                            <option value="6mois">6 mois</option>
+                            <option value="1an">1 an</option>
+                            <option value="pluslong">Plus long</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Équipements souhaités</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="meuble" name="equipements" value="meuble">
+                                <label for="meuble">Meublé</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="wifi" name="equipements" value="wifi">
+                                <label for="wifi">WiFi</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cuisine" name="equipements" value="cuisine">
+                                <label for="cuisine">Cuisine équipée</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="parking" name="equipements" value="parking">
+                                <label for="parking">Parking</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ascenseur" name="equipements" value="ascenseur">
+                                <label for="ascenseur">Ascenseur</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="balcon" name="equipements" value="balcon">
+                                <label for="balcon">Balcon</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Informations complémentaires</label>
+                        <textarea name="notes" placeholder="Ajoutez des détails supplémentaires..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enregistrer mes exigences</button>
+                </form>
+            </div>
+
+            <!-- TAB: Consulter Tout -->
+            <div id="consulter" class="tab-content">
+                <h2 style="color: #667eea; margin-bottom: 25px;">📋 Consulter Toutes Mes Données</h2>
+                <div class="filter-section">
+                    <h4>Filtrer par catégorie</h4>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterConsulter('tout')">Tout</button>
+                        <button class="filter-btn" onclick="filterConsulter('problemes')">🚨 Problèmes</button>
+                        <button class="filter-btn" onclick="filterConsulter('besoins')">🎓 Besoins</button>
+                        <button class="filter-btn" onclick="filterConsulter('logement')">🏠 Logement</button>
+                    </div>
+                </div>
+                <div id="consulterContent"></div>
+            </div>
+
+            <!-- TAB: Dashboard -->
+            <div id="dashboard" class="tab-content">
+                <h2 style="color: #667eea; margin-bottom: 25px;">Tableau de Bord</h2>
+                <div class="stats" id="statsContainer"></div>
+                <div id="dashboardContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentFilter = 'tout';
+
+        window.onload = function() {
+            loadUsers();
+            checkSession();
+        };
+
+        function loadUsers() {
+            const users = localStorage.getItem('users');
+            if (!users) {
+                localStorage.setItem('users', JSON.stringify([]));
+            }
+        }
+
+        function checkSession() {
+            const session = localStorage.getItem('currentUser');
+            if (session) {
+                currentUser = JSON.parse(session);
+                showApp();
+            }
+        }
+
+        function getUserData() {
+            const allData = JSON.parse(localStorage.getItem('userData') || '{}');
+            return allData[currentUser.email] || { problemes: [], besoins: [], logement: [] };
+        }
+
+        function saveUserData(data) {
+            const allData = JSON.parse(localStorage.getItem('userData') || '{}');
+            allData[currentUser.email] = data;
+            localStorage.setItem('userData', JSON.stringify(allData));
+        }
+
+        function switchAuthTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Form').classList.add('active');
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const university = document.getElementById('registerUniversity').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('❌ Les mots de passe ne correspondent pas!');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('❌ Cet email est déjà utilisé!');
+                return;
+            }
+
+            users.push({ name, email, university, phone, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('✅ Inscription réussie! Vous pouvez maintenant vous connecter.');
+            switchAuthTab('login');
+            document.getElementById('registerForm').reset();
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showApp();
+            } else {
+                alert('❌ Email ou mot de passe incorrect!');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            location.reload();
+        }
+
+        function showApp() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('appSection').classList.add('active');
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            loadAllData();
+            updateDashboard();
+            updateConsulter();
+        }
+
+        function openTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            if (tabName === 'dashboard') updateDashboard();
+            else if (tabName === 'consulter') updateConsulter();
+        }
+
+        function showSuccessMessage(message) {
+            const msgEl = document.getElementById('successMessage');
+            msgEl.textContent = message;
+            msgEl.classList.add('show');
+            setTimeout(() => msgEl.classList.remove('show'), 3000);
+        }
+
+        document.getElementById('problemesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const userData = getUserData();
+            userData.problemes.push({
+                id: Date.now(),
+                titre: formData.get('titre'),
+                categorie: formData.get('categorie'),
+                description: formData.get('description'),
+                priorite: formData.get('priorite'),
+                date: formData.get('date') || new Date().toISOString().split('T')[0]
+            });
+            saveUserData(userData);
+            e.target.reset();
+            showSuccessMessage('✅ Problème enregistré avec succès!');
+            updateConsulter();
+        });
+
+        document.getElementById('besoinsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const userData = getUserData();
+            userData.besoins.push({
+                id: Date.now(),
+                type: formData.get('type'),
+                titre: formData.get('titre'),
+                description: formData.get('description'),
+                deadline: formData.get('deadline'),
+                budget: formData.get('budget'),
+                priorite: formData.get('priorite')
+            });
+            saveUserData(userData);
+            e.target.reset();
+            showSuccessMessage('✅ Besoin enregistré avec succès!');
+            updateConsulter();
+        });
+
+        document.getElementById('logementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const userData = getUserData();
+            const equipements = Array.from(document.querySelectorAll('input[name="equipements"]:checked')).map(cb => cb.value);
+            userData.logement.push({
+                id: Date.now(),
+                type: formData.get('type'),
+                ville: formData.get('ville'),
+                budget: formData.get('budget'),
+                dateEmmenagement: formData.get('dateEmmenagement'),
+                duree: formData.get('duree'),
+                equipements: equipements,
+                notes: formData.get('notes')
+            });
+            saveUserData(userData);
+            e.target.reset();
+            showSuccessMessage('✅ Exigences de logement enregistrées!');
+            updateConsulter();
+        });
+
+        function deleteEntry(type, id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette entrée?')) {
+                const userData = getUserData();
+                userData[type] = userData[type].filter(item => item.id !== id);
+                saveUserData(userData);
+                updateConsulter();
+                updateDashboard();
+                showSuccessMessage('✅ Entrée supprimée avec succès!');
+            }
+        }
+
+        function filterConsulter(filter) {
+            currentFilter = filter;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateConsulter();
+        }
+
+        function updateConsulter() {
+            const userData = getUserData();
+            const container = document.getElementById('consulterContent');
+            let html = '';
+
+            if (currentFilter === 'tout' || currentFilter === 'problemes') {
+                if (userData.problemes.length > 0) {
+                    html += '<h3 style="color: #667eea; margin: 20px 0;">🚨 Mes Problèmes</h3>';
+                    userData.problemes.forEach(p => {
+                        html += `<div class="entry-card"><h3>${p.titre}</h3><p><strong>Catégorie:</strong> ${p.categorie}</p><p><strong>Description:</strong> ${p.description}</p><p><strong>Date:</strong> ${p.date}</p><span class="priority ${p.priorite}">${p.priorite.toUpperCase()}</span><button class="delete-btn" onclick="deleteEntry('problemes', ${p.id})">Supprimer</button></div>`;
+                    });
+                }
+            }
+
+            if (currentFilter === 'tout' || currentFilter === 'besoins') {
+                if (userData.besoins.length > 0) {
+                    html += '<h3 style="color: #667eea; margin: 20px 0;">🎓 Mes Besoins Universitaires</h3>';
+                    userData.besoins.forEach(b => {
+                        html += `<div class="entry-card"><h3>${b.titre}</h3><p><strong>Type:</strong> ${b.type}</p><p><strong>Description:</strong> ${b.description}</p>${b.deadline ? `<p><strong>Date limite:</strong> ${b.deadline}</p>` : ''}${b.budget ? `<p><strong>Budget:</strong> ${b.budget} DT</p>` : ''}<span class="priority ${b.priorite}">${b.priorite.toUpperCase()}</span><button class="delete-btn" onclick="deleteEntry('besoins', ${b.id})">Supprimer</button></div>`;
+                    });
+                }
+            }
+
+            if (currentFilter === 'tout' || currentFilter === 'logement') {
+                if (userData.logement.length > 0) {
+                    html += '<h3 style="color: #667eea; margin: 20px 0;">🏠 Mes Exigences de Logement</h3>';
+                    userData.logement.forEach(l => {
+                        html += `<div class="entry-card"><h3>${l.type} - ${l.ville}</h3><p><strong>Budget max:</strong> ${l.budget} DT/mois</p>${l.dateEmmenagement ? `<p><strong>Date d'emménagement:</strong> ${l.dateEmmenagement}</p>` : ''}<p><strong>Durée:</strong> ${l.duree}</p>${l.equipements.length > 0 ? `<p><strong>Équipements:</strong> ${l.equipements.join(', ')}</p>` : ''}${l.notes ? `<p><strong>Notes:</strong> ${l.notes}</p>` : ''}<button class="delete-btn" onclick="deleteEntry('logement', ${l.id})">Supprimer</button></div>`;
+                    });
+                }
+            }
+
+            if (html === '') html = '<div class="empty-state"><p>Aucune donnée à afficher</p></div>';
+            container.innerHTML = html;
+        }
+
+        function updateDashboard() {
+            const userData = getUserData();
+            document.getElementById('statsContainer').innerHTML = `<div class="stat-card"><h3>${userData.problemes.length}</h3><p>Problèmes signalés</p></div><div class="stat-card"><h3>${userData.besoins.length}</h3><p>Besoins universitaires</p></div><div class="stat-card"><h3>${userData.logement.length}</h3><p>Exigences logement</p></div>`;
+            const hautePriorite = [...userData.problemes.filter(p => p.priorite === 'haute'), ...userData.besoins.filter(b => b.priorite === 'haute')];
+            document.getElementById('dashboardContent').innerHTML = hautePriorite.length > 0 ? `<h3 style="color: #ff6b6b; margin-top: 30px;">⚠️ Éléments prioritaires (${hautePriorite.length})</h3>${hautePriorite.map(item => `<div class="entry-card"><h3>${item.titre}</h3><p>${item.description}</p><span class="priority haute">HAUTE PRIORITÉ</span></div>`).join('')}` : '<div class="empty-state"><p>Aucun élément prioritaire</p></div>';
+        }
+
+        function loadAllData() {
+            updateConsulter();
+            updateDashboard();
+        }
+    </script>
+</body>
+</html>
